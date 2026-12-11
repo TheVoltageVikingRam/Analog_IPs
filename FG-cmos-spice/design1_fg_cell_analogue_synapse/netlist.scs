@@ -1,0 +1,48 @@
+// Point Netlist Generated on: Dec 11 20:10:29 2026
+// Generated for: spectre
+// Design Netlist Generated on: Dec 11 20:10:28 2026
+// Design library name: floating_gate_sky130
+// Design cell name: pmos_fg_transistor_tb
+// Design view name: schematic
+simulator lang=spectre
+include "ade_e.scs"
+global 0
+parameters v_fg_init=2.5
+include "/mnt/storage/Music/ram/SPICE/sky130_release_0.1.0/libs/sky130_fd_pr_main/../../models/sky130.lib.spice" section=tt
+
+// Library name: floating_gate_sky130
+// Cell name: pmos_fg_transistor
+// View name: schematic
+subckt pmos_fg_transistor Vdd Vin Vtun gnd
+    PM2 (Vin FG Vin Vin) pfet_g5v0d10v5 w=(3u) l=2u as=795f ad=795f \
+        ps=6.53u pd=6.53u m=(1)*(1)
+    PM1 (Vtun FG Vtun Vtun) pfet_g5v0d10v5 w=(1u) l=500n as=265f ad=265f \
+        ps=2.53u pd=2.53u m=(1)*(1)
+    PM0 (gnd FG Vdd Vdd) pfet_g5v0d10v5 w=(2u) l=500n as=530f ad=530f \
+        ps=4.53u pd=4.53u m=(1)*(1)
+ends pmos_fg_transistor
+// End of subcircuit definition.
+
+// Library name: floating_gate_sky130
+// Cell name: pmos_fg_transistor_tb
+// View name: schematic
+I0 (net3 net1 net2 0) pmos_fg_transistor
+V2 (net3 0) vsource dc=5 type=dc
+V0 (net2 0) vsource dc=0 type=dc
+V1 (net1 0) vsource type=pwl wave=[ 0 0 100u 5 ]
+ic I0.FG=v_fg_init 
+simulatorOptions options psfversion="1.4.0" reltol=1e-3 vabstol=1e-6 \
+    iabstol=1e-12 temp=27 tnom=27 scalem=1.0 scale=1.0 gmin=1e-15 rforce=1 \
+    maxnotes=5 maxwarns=5 digits=5 cols=80 pivrel=1e-3 \
+    sensfile="../psf/sens.output" checklimitdest=sqldb 
+tran tran stop=100u errpreset=conservative write="spectre.ic" \
+    writefinal="spectre.fc" annotate=status maxiters=5 
+finalTimeOP info what=oppoint where=rawfile
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts where=rawfile
+save I0.PM0:s 
+saveOptions options save=allpub
