@@ -1,29 +1,40 @@
-// Design Netlist Generated on: Dec 29 04:09:12 2026
-// Design library name: floating_gate_sky130
-// Design cell name: pmos_fg_transistor
-// Design view name: schematic
-simulator lang=spectre
-include "ade_e.scs"
+// alpha_sweep.scs - Coupling ratio (alph_in) and C-V extraction
+simulator lang = spectre
 global 0
 include "/mnt/storage/Music/ram/SPICE/sky130_release_0.1.0/libs/sky130_fd_pr_main/../../models/sky130.lib.spice" section=tt
 
-// Library name: floating_gate_sky130
-// Cell name: pmos_fg_transistor
-// View name: schematic
-Cin (Vin FG Vin Vin) pfet_g5v0d10v5 w=(3u) l=2u as=795f ad=795f ps=6.53u \
-        pd=6.53u m=(1)*(1)
-Ctun (Vtun FG Vtun Vtun) pfet_g5v0d10v5 w=(1u) l=500n as=265f ad=265f \
-        ps=2.53u pd=2.53u m=(1)*(1)
-PM0 (gnd FG Vdd Vdd) pfet_g5v0d10v5 w=(2u) l=500n as=530f ad=530f ps=4.53u \
-        pd=4.53u m=(1)*(1)
-simulatorOptions options psfversion="1.4.0" reltol=1e-3 vabstol=1e-6 \
-    iabstol=1e-12 temp=27 tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 \
-    maxnotes=5 maxwarns=5 digits=5 cols=80 pivrel=1e-3 \
-    sensfile="../psf/sens.output" checklimitdest=sqldb 
-modelParameter info what=models where=rawfile
-element info what=inst where=rawfile
-outputParameter info what=output where=rawfile
-designParamVals info what=parameters where=rawfile
-primitives info what=primitives where=rawfile
-subckts info what=subckts where=rawfile
+
+Cin (Vin FG Vin Vin) pfet_g5v0d10v5 w=(3u) l=2u as=795f ad=795f ps=6.53u pd=6.53u m=1
+Ctun (Vtun FG Vtun Vtun) pfet_g5v0d10v5 w=(1u) l=500n as=265f ad=265f ps=2.53u pd=2.53u m=1
+PM0 (gnd FG Vdd Vdd) pfet_g5v0d10v5 w=(2u) l=500n as=530f ad=530f ps=4.53u pd=4.53u m=1
+
+//--------AC coupling ratio measurement harness --
+
+parameters vin=4 vfg=4 vdd_val=5 vtun_val=5
+
+
+
+
+Vgnd (gnd 0) vsource dc=0
+Vsd (Vdd 0) vsource dc=vdd_val
+Vst (Vtun 0) vsource dc=vtun_val
+Vsin (Vin 0) vsource dc=vin
+Vsfg (FG 0) vsource dc=vfg mag=1
+
+
+// Sweep Vin across full MOSCAP C-V range at 1MHz
+
+swp sweep param=vin start=1 stop=7 step=0.1 {
+	ac1 ac freq=1M
+
+}
+
+save Vsin:p Vsfg:p Vst:p
+
+
+
+simulatorOptions options reltol=1e-3 vabstol=1e-6 iabstol=1e-12 temp=27 tnom=27 gmin=1e-12
+
+
+
 saveOptions options save=allpub
