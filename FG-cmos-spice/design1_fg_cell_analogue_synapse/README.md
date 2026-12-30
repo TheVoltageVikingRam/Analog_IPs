@@ -14,7 +14,7 @@ So far this folder answers one question: **how much of a change on `Vin` actuall
 
 ## Try it
 
-[![Interactive coupling ratio viewer](fg_alpha_preview.png)](https://thevoltagevikingram.github.io/Analog_IPs/FG-cmos-spice/design1_fg_cell_analogue_synapse/fg_cell_alpha_testbench_interactive.html)
+[![Interactive coupling ratio viewer](alpha_plot_preview.png)](https://thevoltagevikingram.github.io/Analog_IPs/FG-cmos-spice/design1_fg_cell_analogue_synapse/fg_cell_alpha_testbench_interactive.html)
 
 **[Open the interactive version](https://thevoltagevikingram.github.io/Analog_IPs/FG-cmos-spice/design1_fg_cell_analogue_synapse/fg_cell_alpha_testbench_interactive.html)** and drag the `Vin` slider.
 
